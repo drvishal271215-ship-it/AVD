@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVD - All Video Downloader</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#101827;color:white;padding:20px;
+}
+header{text-align:center;padding:25px 10px}
+.logo{font-size:48px;font-weight:bold;color:#22c55e}
+h1{margin:8px 0}
+p{color:#bdc7d5}
+.box{
+ background:#1e293b;padding:22px;
+ border-radius:16px;margin-top:20px;
+}
+input{
+ width:100%;padding:15px;border:0;
+ border-radius:9px;margin:12px 0;
+ font-size:15px;
+}
+button{
+ width:100%;padding:14px;border:0;
+ border-radius:9px;background:#22c55e;
+ color:#07130b;font-size:16px;
+ font-weight:bold;margin-top:10px;
+}
+.secondary{background:#334155;color:white}
+#message{margin-top:15px;color:#fbbf24}
+footer{text-align:center;margin-top:35px;color:#94a3b8}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">AVD</div>
+ <h1>All Video Downloader</h1>
+ <p id="subtitle">आसान वीडियो डाउनलोडर</p>
+ <button class="secondary" onclick="changeLanguage()">Hindi / English</button>
+</header>
+
+<div class="box">
+ <h2 id="heading">वीडियो डाउनलोड करें</h2>
+ <p id="instruction">Direct video file का लिंक यहाँ डालें।</p>
+ <input id="videoUrl" type="url"
+ placeholder="Paste video URL here">
+ <button onclick="downloadVideo()" id="downloadBtn">
+ Download Video
+ </button>
+ <div id="message"></div>
+</div>
+
+<div class="box">
+ <h2>MP3 Converter</h2>
+ <p>MP3 conversion सुविधा अगले चरण में जोड़ी जाएगी।</p>
+ <button class="secondary" onclick="alert('MP3 सुविधा जल्द आएगी!')">
+ MP3 Converter
+ </button>
+</div>
+
+<footer>
+ AVD © 2026 | All Rights Reserved
+</footer>
+
+<script>
+let hindi = true;
+
+function changeLanguage(){
+ hindi = !hindi;
+ document.getElementById("subtitle").innerText =
+ hindi ? "आसान वीडियो डाउनलोडर" : "Simple Video Downloader";
+ document.getElementById("heading").innerText =
+ hindi ? "वीडियो डाउनलोड करें" : "Download Video";
+ document.getElementById("instruction").innerText =
+ hindi ? "Direct video file का लिंक यहाँ डालें।" :
+ "Paste a direct video file link here.";
+ document.getElementById("downloadBtn").innerText =
+ hindi ? "Download Video" : "Download Video";
+}
+
+function downloadVideo(){
+ const url = document.getElementById("videoUrl").value.trim();
+ const msg = document.getElementById("message");
+
+ try{
+  const parsed = new URL(url);
+  if(parsed.protocol !== "https:" && parsed.protocol !== "http:")
+   throw new Error();
+
+  const link = document.createElement("a");
+  link.href = parsed.href;
+  link.download = "";
+  link.target = "_blank";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  msg.innerText = "डाउनलोड शुरू करने का अनुरोध भेजा गया।";
+ }catch(e){
+  msg.innerText = "कृपया सही वीडियो URL डालें।";
+ }
+}
+</script>
+</body>
+</html>
